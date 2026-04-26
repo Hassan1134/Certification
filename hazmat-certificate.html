@@ -1,0 +1,762 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>A TECH Certificate of Achievement</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;800&family=Source+Serif+4:ital,wght@0,300;0,400;0,600;1,300&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --navy: #0d1f4c;
+      --navy-mid: #1a3366;
+      --teal: #1d6fa4;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --off-white: #f9f6ef;
+      --light-gray: #e8e4db;
+      --text-dark: #0d1f4c;
+      --text-mid: #2c3e6b;
+      --text-light: #4a5a7a;
+      --ribbon: #1a3366;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background: #b0bdd6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 40px 20px;
+      font-family: 'Source Serif 4', Georgia, serif;
+    }
+
+    /* ── EDITOR PANEL ── */
+    .editor-panel {
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 8px 40px rgba(0,0,0,0.18);
+      padding: 28px 32px;
+      width: 100%;
+      max-width: 860px;
+      margin-bottom: 36px;
+    }
+
+    .editor-panel h2 {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--navy);
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      margin-bottom: 20px;
+      border-bottom: 2px solid var(--gold);
+      padding-bottom: 10px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px 24px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .form-group.full { grid-column: 1 / -1; }
+
+    label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    input, textarea {
+      border: 1.5px solid #d0d8e8;
+      border-radius: 6px;
+      padding: 8px 12px;
+      font-family: 'Source Serif 4', serif;
+      font-size: 14px;
+      color: var(--navy);
+      outline: none;
+      transition: border-color 0.2s;
+      background: #f7f9fd;
+    }
+
+    input:focus, textarea:focus { border-color: var(--teal); background: #fff; }
+
+    textarea { resize: vertical; min-height: 64px; }
+
+    .btn-row {
+      display: flex;
+      gap: 12px;
+      margin-top: 20px;
+    }
+
+    .btn {
+      font-family: 'Rajdhani', sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 6px;
+      padding: 11px 28px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .btn-primary { background: var(--navy); color: #fff; }
+    .btn-primary:hover { background: var(--teal); }
+    .btn-secondary { background: var(--gold); color: var(--navy); }
+    .btn-secondary:hover { background: var(--gold-light); }
+
+    /* ── CERTIFICATE WRAPPER ── */
+    .cert-outer {
+      width: 100%;
+      max-width: 860px;
+      background: var(--off-white);
+      box-shadow: 0 20px 80px rgba(13,31,76,0.35);
+      position: relative;
+      border: 3px solid var(--navy);
+      overflow: hidden;
+      border-radius: 2px;
+    }
+
+    /* Outer decorative border */
+    .cert-outer::before {
+      content: '';
+      position: absolute;
+      inset: 8px;
+      border: 1.5px solid var(--gold);
+      pointer-events: none;
+      z-index: 2;
+    }
+
+    /* Corner ornaments */
+    .corner {
+      position: absolute;
+      width: 54px;
+      height: 54px;
+      z-index: 3;
+    }
+    .corner-tl { top: 16px; left: 16px; border-top: 3px solid var(--gold); border-left: 3px solid var(--gold); }
+    .corner-tr { top: 16px; right: 16px; border-top: 3px solid var(--gold); border-right: 3px solid var(--gold); }
+    .corner-bl { bottom: 16px; left: 16px; border-bottom: 3px solid var(--gold); border-left: 3px solid var(--gold); }
+    .corner-br { bottom: 16px; right: 16px; border-bottom: 3px solid var(--gold); border-right: 3px solid var(--gold); }
+
+    /* Watermark */
+    .watermark {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      z-index: 1;
+    }
+    .watermark-text {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 120px;
+      font-weight: 700;
+      color: rgba(13,31,76,0.04);
+      letter-spacing: 8px;
+      text-transform: uppercase;
+      user-select: none;
+    }
+
+    /* ── CERT BODY ── */
+    .cert-body {
+      display: flex;
+      position: relative;
+      z-index: 5;
+      min-height: 540px;
+    }
+
+    /* LEFT RIBBON */
+    .ribbon-col {
+      width: 110px;
+      min-height: 100%;
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-mid) 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 30px 0 24px;
+      gap: 20px;
+      flex-shrink: 0;
+      position: relative;
+    }
+
+    .ribbon-col::after {
+      content: '';
+      position: absolute;
+      right: 0; top: 0; bottom: 0;
+      width: 3px;
+      background: linear-gradient(180deg, var(--gold) 0%, var(--gold-light) 50%, var(--gold) 100%);
+    }
+
+    /* Logo badge */
+    .logo-badge {
+      width: 72px;
+      height: 72px;
+      border-radius: 50%;
+      background: var(--off-white);
+      border: 3px solid var(--gold);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+      box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+    }
+
+    .logo-badge svg { width: 34px; height: 34px; }
+
+    .hazmat-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 9.5px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      color: var(--off-white);
+      text-align: center;
+      text-transform: uppercase;
+      line-height: 1.3;
+      padding: 0 6px;
+    }
+
+    /* QR code area */
+    .qr-wrap {
+      background: #fff;
+      padding: 6px;
+      border: 2px solid var(--gold);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* Main content */
+    .cert-content {
+      flex: 1;
+      padding: 36px 48px 28px 38px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* TOP ROW: title + org */
+    .top-row {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      margin-bottom: 28px;
+    }
+
+    .cert-title-block h1 {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 40px;
+      font-weight: 800;
+      color: var(--navy);
+      line-height: 1.1;
+      letter-spacing: -0.5px;
+    }
+
+    .cert-title-block h1 span {
+      display: block;
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--teal);
+    }
+
+    .org-block {
+      text-align: right;
+      display: flex;
+      flex-direction: column;
+      align-items: flex-end;
+      gap: 4px;
+    }
+
+    .org-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--teal);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .org-icon svg { width: 26px; height: 26px; fill: #fff; }
+
+    .org-name-text {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      color: var(--teal);
+      text-transform: uppercase;
+    }
+
+    /* Recipient section */
+    .confirm-label {
+      font-family: 'Source Serif 4', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-light);
+      margin-bottom: 4px;
+    }
+
+    .recipient-name {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 30px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 6px;
+      min-height: 40px;
+    }
+
+    .completed-label {
+      font-family: 'Source Serif 4', serif;
+      font-size: 13px;
+      font-style: italic;
+      color: var(--text-light);
+      margin-bottom: 2px;
+    }
+
+    .program-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--teal);
+      margin-bottom: 10px;
+      min-height: 30px;
+      letter-spacing: 0.5px;
+    }
+
+    .description-text {
+      font-size: 12.5px;
+      color: var(--text-light);
+      line-height: 1.6;
+      max-width: 480px;
+      margin-bottom: 20px;
+    }
+
+    /* Divider */
+    .gold-divider {
+      height: 1.5px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 50%, transparent 100%);
+      margin-bottom: 16px;
+    }
+
+    /* Meta grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 8px 16px;
+      margin-bottom: 18px;
+    }
+
+    .meta-item { display: flex; flex-direction: column; gap: 2px; }
+
+    .meta-label {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+      color: var(--text-light);
+    }
+
+    .meta-value {
+      font-size: 12px;
+      color: var(--navy);
+      font-weight: 600;
+      min-height: 18px;
+      border-bottom: 1px solid var(--light-gray);
+      padding-bottom: 2px;
+    }
+
+    /* Footer */
+    .cert-footer {
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      margin-top: auto;
+    }
+
+    .signature-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+
+    .signature-img {
+      font-family: 'Playfair Display', Georgia, serif;
+      font-size: 26px;
+      font-style: italic;
+      color: var(--navy);
+      margin-bottom: 4px;
+      min-height: 36px;
+      letter-spacing: -0.5px;
+    }
+
+    .sig-name, .sig-org {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--navy);
+      letter-spacing: 0.5px;
+    }
+
+    .sig-org { color: var(--text-light); }
+
+    .sha-block {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .sha-logo {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .sha-icon {
+      width: 32px;
+      height: 32px;
+      background: var(--teal);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .sha-icon svg { width: 18px; height: 18px; fill: #fff; }
+
+    .sha-text {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .sha-name {
+      font-family: 'Rajdhani', sans-serif;
+      font-size: 15px;
+      font-weight: 700;
+      color: var(--teal);
+      letter-spacing: 1px;
+    }
+
+    .sha-full {
+      font-family: 'Source Serif 4', serif;
+      font-size: 9.5px;
+      color: var(--text-light);
+      max-width: 150px;
+      line-height: 1.3;
+    }
+
+    .org-details {
+      font-family: 'Source Serif 4', serif;
+      font-size: 9.5px;
+      color: var(--text-light);
+      line-height: 1.6;
+      text-align: right;
+    }
+
+    /* Print */
+    @media print {
+      body { background: #fff; padding: 0; }
+      .editor-panel, .btn-row { display: none; }
+      .cert-outer { box-shadow: none; }
+    }
+
+    /* Animation on load */
+    .cert-outer {
+      animation: certFadeIn 0.7s cubic-bezier(0.23,1,0.32,1) both;
+    }
+
+    @keyframes certFadeIn {
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+
+<!-- EDITOR PANEL -->
+<div class="editor-panel">
+  <h2>✦ Certificate Editor</h2>
+  <div class="form-grid">
+    <div class="form-group">
+      <label>Recipient Name</label>
+      <input type="text" id="recipientName" placeholder="e.g. John Michael Smith" value="John Michael Smith"/>
+    </div>
+    <div class="form-group">
+      <label>Program Name</label>
+      <input type="text" id="programName" placeholder="e.g. Hazardous Materials Handling" value="Hazardous Materials Handling"/>
+    </div>
+    <div class="form-group">
+      <label>Organization Name</label>
+      <input type="text" id="orgName" placeholder="A Tech Institute" value="A Tech Institute"/>
+    </div>
+    <div class="form-group">
+      <label>Signatory Name & Title</label>
+      <input type="text" id="sigName" placeholder="e.g. Dr. Robert A. Lane, Director" value="Dr. Robert A. Lane"/>
+    </div>
+    <div class="form-group">
+      <label>Signatory Organization</label>
+      <input type="text" id="sigOrg" placeholder="A Tech Institute" value="A Tech Institute"/>
+    </div>
+    <div class="form-group">
+      <label>Accreditation Date</label>
+      <input type="date" id="accDate" value="2026-04-25"/>
+    </div>
+    <div class="form-group">
+      <label>Expiry Date</label>
+      <input type="date" id="expDate" value="2028-04-25"/>
+    </div>
+    <div class="form-group">
+      <label>Study Hours</label>
+      <input type="text" id="studyHours" placeholder="e.g. 40 Hours" value="40 Hours"/>
+    </div>
+    <div class="form-group">
+      <label>Conformance Standards</label>
+      <input type="text" id="standards" placeholder="e.g. OSHA 29 CFR 1910.120" value="OSHA 29 CFR 1910.120"/>
+    </div>
+    <div class="form-group">
+      <label>Organization Address</label>
+      <input type="text" id="orgAddress" placeholder="e.g. 123 Main St, New York, NY" value="123 Main St, New York, NY"/>
+    </div>
+    <div class="form-group">
+      <label>Phone</label>
+      <input type="text" id="orgPhone" placeholder="e.g. +1 (800) 555-0100" value="+1 (800) 555-0100"/>
+    </div>
+    <div class="form-group">
+      <label>Email</label>
+      <input type="text" id="orgEmail" placeholder="info@atech.org" value="info@atech.org"/>
+    </div>
+    <div class="form-group full">
+      <label>Achievement Description</label>
+      <textarea id="description">This achievement highlights the recipient's outstanding commitment to identifying, managing, and mitigating risks associated with hazardous materials, ensuring the highest standards of safety and compliance.</textarea>
+    </div>
+  </div>
+  <div class="btn-row">
+    <button class="btn btn-primary" onclick="updateCertificate()">▶ Update Certificate</button>
+    <button class="btn btn-secondary" onclick="printCertificate()">⎙ Print / Save as PDF</button>
+  </div>
+</div>
+
+<!-- CERTIFICATE -->
+<div class="cert-outer" id="certificate">
+  <div class="corner corner-tl"></div>
+  <div class="corner corner-tr"></div>
+  <div class="corner corner-bl"></div>
+  <div class="corner corner-br"></div>
+
+  <div class="watermark">
+    <span class="watermark-text">A TECH</span>
+  </div>
+
+  <div class="cert-body">
+    <!-- LEFT RIBBON -->
+    <div class="ribbon-col">
+      <!-- Logo Badge -->
+      <div class="logo-badge">
+        <svg viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <circle cx="20" cy="20" r="18" stroke="#0d1f4c" stroke-width="2"/>
+          <path d="M12 14h6v5h-6zM22 14h6v5h-6zM15 19h10v7H15z" fill="#0d1f4c"/>
+          <rect x="19" y="11" width="2" height="4" fill="#c9a84c"/>
+        </svg>
+      </div>
+      <div class="hazmat-label">A TECH<br/>CERTIFICATION</div>
+
+      <!-- QR Code SVG (decorative) -->
+      <div class="qr-wrap">
+        <svg width="62" height="62" viewBox="0 0 62 62" xmlns="http://www.w3.org/2000/svg">
+          <!-- QR pattern decorative -->
+          <rect width="62" height="62" fill="white"/>
+          <!-- TL finder -->
+          <rect x="4" y="4" width="20" height="20" fill="#0d1f4c" rx="2"/>
+          <rect x="8" y="8" width="12" height="12" fill="white" rx="1"/>
+          <rect x="10" y="10" width="8" height="8" fill="#0d1f4c" rx="1"/>
+          <!-- TR finder -->
+          <rect x="38" y="4" width="20" height="20" fill="#0d1f4c" rx="2"/>
+          <rect x="42" y="8" width="12" height="12" fill="white" rx="1"/>
+          <rect x="44" y="10" width="8" height="8" fill="#0d1f4c" rx="1"/>
+          <!-- BL finder -->
+          <rect x="4" y="38" width="20" height="20" fill="#0d1f4c" rx="2"/>
+          <rect x="8" y="42" width="12" height="12" fill="white" rx="1"/>
+          <rect x="10" y="44" width="8" height="8" fill="#0d1f4c" rx="1"/>
+          <!-- Data dots -->
+          <rect x="28" y="4" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="34" y="4" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="28" y="10" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="34" y="12" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="28" y="16" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="4" y="28" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="10" y="28" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="16" y="28" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="4" y="34" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="16" y="34" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="28" y="28" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="34" y="28" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="40" y="28" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="46" y="28" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="52" y="28" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="28" y="34" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="40" y="34" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="52" y="34" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="28" y="40" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="34" y="40" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="46" y="40" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="28" y="46" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="40" y="46" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="52" y="46" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="28" y="52" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="34" y="52" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="46" y="52" width="4" height="4" fill="#0d1f4c"/>
+          <rect x="52" y="52" width="4" height="4" fill="#0d1f4c"/>
+        </svg>
+      </div>
+
+      <!-- SHA logo at bottom -->
+      <div style="margin-top:auto; display:flex; flex-direction:column; align-items:center; gap:4px;">
+        <div style="width:36px; height:36px; background:#fff; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2px solid var(--gold);">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="#0d1f4c" xmlns="http://www.w3.org/2000/svg">
+            <path d="M12 2L4 7v5c0 5.25 3.4 10.15 8 11.35C16.6 22.15 20 17.25 20 12V7L12 2z"/>
+          </svg>
+        </div>
+        <span style="font-family:'Rajdhani',sans-serif; font-size:9px; color:rgba(255,255,255,0.7); letter-spacing:1px; text-align:center;">SHA</span>
+      </div>
+    </div>
+
+    <!-- MAIN CONTENT -->
+    <div class="cert-content">
+      <!-- TOP ROW -->
+      <div class="top-row">
+        <div class="cert-title-block">
+          <h1>Certificate<span>of achievement</span></h1>
+        </div>
+        <div class="org-block">
+          <div class="org-icon">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+              <path d="M3 21h18v-2H3v2zm0-4h18v-2H3v2zm2-4h14V5H5v8zM7 7h10v4H7V7z"/>
+            </svg>
+          </div>
+          <div class="org-name-text" id="disp-orgName">ORGANIZATION'S<br/>NAME</div>
+        </div>
+      </div>
+
+      <!-- Recipient -->
+      <div class="confirm-label">This is to confirm that</div>
+      <div class="recipient-name" id="disp-recipientName">John Michael Smith</div>
+      <div class="completed-label">has successfully completed the</div>
+      <div class="program-name" id="disp-programName">Hazardous Materials Handling</div>
+      <div class="description-text" id="disp-description">
+        This achievement highlights the recipient's outstanding commitment to identifying, managing, and mitigating risks associated with hazardous materials, ensuring the highest standards of safety and compliance.
+      </div>
+
+      <div class="gold-divider"></div>
+
+      <!-- Meta grid -->
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Accreditation Date</span>
+          <span class="meta-value" id="disp-accDate">April 25, 2026</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Expiry Date</span>
+          <span class="meta-value" id="disp-expDate">April 25, 2028</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Study Hours</span>
+          <span class="meta-value" id="disp-studyHours">40 Hours</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Conformance Standards</span>
+          <span class="meta-value" id="disp-standards">OSHA 29 CFR 1910.120</span>
+        </div>
+      </div>
+
+      <div class="gold-divider"></div>
+
+      <!-- Footer -->
+      <div class="cert-footer">
+        <div class="signature-block">
+          <div class="signature-img" id="disp-sigImg">Dr. Robert A. Lane</div>
+          <div class="sig-name" id="disp-sigName">Dr. Robert A. Lane</div>
+          <div class="sig-org" id="disp-sigOrg">A Tech Institute</div>
+        </div>
+
+        <div class="sha-block">
+          <div class="sha-logo">
+            <div class="sha-icon">
+              <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2L4 7v5c0 5.25 3.4 10.15 8 11.35C16.6 22.15 20 17.25 20 12V7L12 2z"/>
+              </svg>
+            </div>
+            <div class="sha-text">
+              <span class="sha-name">SHA</span>
+              <span class="sha-full">Occupational Safety and Health Administration</span>
+            </div>
+          </div>
+
+          <div class="org-details" id="disp-orgDetails">
+            A Tech Institute<br/>
+            123 Main St, New York, NY<br/>
+            +1 (800) 555-0100<br/>
+            info@atech.org
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  function formatDate(dateStr) {
+    if (!dateStr) return '';
+    const d = new Date(dateStr + 'T00:00:00');
+    return d.toLocaleDateString('en-US', { year: 'numeric', month: 'long', day: 'numeric' });
+  }
+
+  function updateCertificate() {
+    const get = id => document.getElementById(id).value.trim();
+
+    document.getElementById('disp-recipientName').textContent = get('recipientName') || '[Recipient Name]';
+    document.getElementById('disp-programName').textContent = get('programName') || '[Program Name]';
+    document.getElementById('disp-orgName').innerHTML = (get('orgName') || "ORGANIZATION'S<br/>NAME").toUpperCase().replace(' ', '<br/>');
+    document.getElementById('disp-description').textContent = get('description');
+    document.getElementById('disp-accDate').textContent = formatDate(get('accDate')) || '[Date]';
+    document.getElementById('disp-expDate').textContent = formatDate(get('expDate')) || '[Expiration Date]';
+    document.getElementById('disp-studyHours').textContent = get('studyHours') || '[Hours]';
+    document.getElementById('disp-standards').textContent = get('standards') || '[Standards]';
+    document.getElementById('disp-sigImg').textContent = get('sigName') || '[Name]';
+    document.getElementById('disp-sigName').textContent = get('sigName') || '[Name, Title]';
+    document.getElementById('disp-sigOrg').textContent = get('sigOrg') || '[Organization]';
+    document.getElementById('disp-orgDetails').innerHTML =
+      `${get('orgName') || 'Organization'}<br/>${get('orgAddress') || ''}<br/>${get('orgPhone') || ''}<br/>${get('orgEmail') || ''}`;
+  }
+
+  function printCertificate() {
+    updateCertificate();
+    window.print();
+  }
+
+  // Live update on input
+  document.querySelectorAll('input, textarea').forEach(el => {
+    el.addEventListener('input', updateCertificate);
+  });
+
+  // Initial render
+  updateCertificate();
+</script>
+</body>
+</html>
